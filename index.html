@@ -49,12 +49,6 @@
         </div>
         <div class="brand-tagline">Lovely Professional University • Academic Deadlines Portal</div>
       </div>
-
-      <!-- Prominent Project Team Badge -->
-      <div class="team-credits-badge" title="Project Creators">
-        <i data-lucide="award" style="width: 15px; height: 15px; color: #ec4899;"></i>
-        <span>Team: <strong>Aditya (7) • Ronak (27) • Shubham (29)</strong></span>
-      </div>
     </div>
 
     <!-- Quick Statistics Widgets -->
@@ -85,9 +79,33 @@
         </button>
       </div>
 
+      <div class="header-v-sep"></div>
+
+      <!-- Quick Academic Tools Group -->
+      <div class="header-tools-group">
+        <button class="tool-action-btn" onclick="openAnalyticsModal()" title="View Academic Workload & Charts">
+          <i data-lucide="bar-chart-2" style="width: 14px; height: 14px;"></i>
+          <span>Analytics</span>
+        </button>
+        <button class="tool-action-btn" onclick="triggerPrintSchedule()" title="Print Official Timetable (PDF)">
+          <i data-lucide="printer" style="width: 14px; height: 14px;"></i>
+          <span>Print</span>
+        </button>
+        <button class="tool-action-btn" onclick="exportToICS()" title="Sync all deadlines to Google/Apple Calendar (.ics)">
+          <i data-lucide="download" style="width: 14px; height: 14px;"></i>
+          <span>Sync .iCal</span>
+        </button>
+        <button class="tool-action-btn" onclick="exportToCSV()" title="Export to Excel CSV">
+          <i data-lucide="file-spreadsheet" style="width: 14px; height: 14px;"></i>
+          <span>CSV</span>
+        </button>
+      </div>
+
+      <div class="header-v-sep"></div>
+
       <!-- Notifications Bell -->
       <div style="position: relative;">
-        <button class="btn btn-secondary btn-sm" onclick="toggleNotificationMenu()" title="Upcoming Deadlines Alert" style="position: relative;">
+        <button class="btn btn-secondary btn-sm" onclick="toggleNotificationMenu()" title="Upcoming Deadlines & Faculty Notices" style="position: relative; padding: 0.45rem 0.65rem;">
           <i data-lucide="bell" style="width: 16px; height: 16px;"></i>
           <span id="notifCountBadge" style="position: absolute; top: -5px; right: -5px; background: var(--danger); color: white; border-radius: 50%; font-size: 0.65rem; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800;">3</span>
         </button>
@@ -104,33 +122,9 @@
         </div>
       </div>
 
-      <!-- iCal / Google Calendar Export -->
-      <button class="btn btn-secondary btn-sm" onclick="exportToICS()" title="Export all deadlines to Google/Apple Calendar (.ics)">
-        <i data-lucide="download" style="width: 15px; height: 15px;"></i>
-        <span>Sync .iCal</span>
-      </button>
-
-      <!-- CSV Export -->
-      <button class="btn btn-secondary btn-sm" onclick="exportToCSV()" title="Export to Excel / CSV format">
-        <i data-lucide="file-spreadsheet" style="width: 15px; height: 15px;"></i>
-        <span>CSV</span>
-      </button>
-
-      <!-- Analytics Dashboard Button -->
-      <button class="btn btn-secondary btn-sm" onclick="openAnalyticsModal()" title="View Academic Workload & Charts">
-        <i data-lucide="bar-chart-2" style="width: 15px; height: 15px;"></i>
-        <span>Analytics</span>
-      </button>
-
-      <!-- 1-Click Print University Schedule Button -->
-      <button class="btn btn-secondary btn-sm" onclick="triggerPrintSchedule()" title="Print Official Timetable (PDF)">
-        <i data-lucide="printer" style="width: 15px; height: 15px;"></i>
-        <span>Print</span>
-      </button>
-
       <!-- Theme Switcher -->
-      <button class="btn btn-ghost btn-sm" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
-        <i id="themeIcon" data-lucide="moon" style="width: 17px; height: 17px;"></i>
+      <button class="btn btn-ghost btn-sm" onclick="toggleTheme()" title="Toggle Dark/Light Mode" style="padding: 0.45rem 0.65rem;">
+        <i id="themeIcon" data-lucide="moon" style="width: 16px; height: 16px;"></i>
       </button>
 
       <!-- New Deadline CTA -->
