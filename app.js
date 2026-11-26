@@ -1758,6 +1758,266 @@ function toggleTheme() {
   updateThemeIcon(next);
 }
 
+/* ==========================================================================
+   Pomodoro Focus Study Timer Widget
+   ========================================================================== */
+const pomodoroState = {
+  timeLeft: 25 * 60,
+  isRunning: false,
+  intervalId: null,
+  mode: 'pomodoro' // 'pomodoro' or 'break'
+};
+
+function togglePomodoro() {
+  if (pomodoroState.isRunning) {
+    pausePomodoro();
+  } else {
+    startPomodoro();
+  }
+}
+
+function startPomodoro() {
+  if (pomodoroState.isRunning) return;
+  pomodoroState.isRunning = true;
+  updatePomodoroDisplay();
+
+  pomodoroState.intervalId = setInterval(() => {
+    if (pomodoroState.timeLeft > 0) {
+      pomodoroState.timeLeft--;
+      updatePomodoroDisplay();
+    } else {
+      pausePomodoro();
+      showToast(pomodoroState.mode === 'pomodoro' ? 'Focus Session Completed! Take a 5-minute break ☕' : 'Break Ended! Ready to focus? 🎯', 'success');
+      switchPomodoroMode();
+    }
+  }, 1000);
+}
+
+function pausePomodoro() {
+  pomodoroState.isRunning = false;
+  if (pomodoroState.intervalId) {
+    clearInterval(pomodoroState.intervalId);
+    pomodoroState.intervalId = null;
+  }
+  updatePomodoroDisplay();
+}
+
+function resetPomodoro() {
+  pausePomodoro();
+  pomodoroState.timeLeft = pomodoroState.mode === 'pomodoro' ? 25 * 60 : 5 * 60;
+  updatePomodoroDisplay();
+}
+
+function switchPomodoroMode() {
+  pausePomodoro();
+  pomodoroState.mode = pomodoroState.mode === 'pomodoro' ? 'break' : 'pomodoro';
+  pomodoroState.timeLeft = pomodoroState.mode === 'pomodoro' ? 25 * 60 : 5 * 60;
+  updatePomodoroDisplay();
+  showToast(`Switched to ${pomodoroState.mode === 'pomodoro' ? '25-minute Study Focus' : '5-minute Short Break'}`, 'info');
+}
+
+function updatePomodoroDisplay() {
+  const display = document.getElementById('pomodoroDisplay');
+  const startText = document.getElementById('pomodoroStartText');
+  const modeLabel = document.getElementById('pomodoroModeLabel');
+  const startBtn = document.getElementById('pomodoroStartBtn');
+
+  const mins = Math.floor(pomodoroState.timeLeft / 60);
+  const secs = pomodoroState.timeLeft % 60;
+  const timeStr = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+  if (display) display.innerText = timeStr;
+  if (startText) startText.innerText = pomodoroState.isRunning ? 'Pause' : 'Start';
+  if (modeLabel) modeLabel.innerText = pomodoroState.mode === 'pomodoro' ? '25m Pomodoro' : '5m Break';
+  if (startBtn) startBtn.classList.toggle('active', pomodoroState.isRunning);
+}
+
+/* ==========================================================================
+   Academic Analytics & Workload Dashboard
+   ========================================================================== */
+function openAnalyticsModal() {
+  renderAnalyticsDashboard();
+  showModal('analyticsModal');
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function renderAnalyticsDashboard() {
+  const kpiGrid = document.getElementById('analyticsKpiGrid');
+  const subjectChart = document.getElementById('analyticsSubjectChart');
+  const activityChart = document.getElementById('analyticsActivityChart');
+  const priorityChart = document.getElementById('analyticsPriorityChart');
+
+  const total = state.events.length;
+  const completed = state.events.filter(e => e.completed).length;
+  const pending = total - completed;
+  const completionRate = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+  const now = Date.now();
+  const urgentCount = state.events.filter(e => {
+    if (e.completed) return false;
+    const [y, m, d] = e.dueDate.split('-').map(Number);
+    const [hh, mm] = (e.dueTime || '23:59').split(':').map(Number);
+    const evTime = new Date(y, m - 1, d, hh, mm).getTime();
+    return (evTime - now) < (24 * 60 * 60 * 1000);
+  }).length;
+
+  if (kpiGrid) {
+    kpiGrid.innerHTML = `
+      <div class="analytics-stat-card">
+        <span class="analytics-stat-label">Total Course Deliverables</span>
+        <div class="analytics-stat-value">${total}</div>
+        <div style="font-size:0.75rem; color:var(--text-secondary);">Across all 7 enrolled subjects</div>
+      </div>
+      <div class="analytics-stat-card">
+        <span class="analytics-stat-label">Completion Efficiency</span>
+        <div class="analytics-stat-value" style="color:var(--success);">${completionRate}%</div>
+        <div style="font-size:0.75rem; color:var(--text-secondary);">${completed} done • ${pending} in progress</div>
+      </div>
+      <div class="analytics-stat-card">
+        <span class="analytics-stat-label">Urgent / Time-Critical (&lt; 24h)</span>
+        <div class="analytics-stat-value" style="color:${urgentCount > 0 ? 'var(--danger)' : 'var(--text-primary)'};">${urgentCount}</div>
+        <div style="font-size:0.75rem; color:var(--text-secondary);">Requiring immediate action</div>
+      </div>
+      <div class="analytics-stat-card">
+        <span class="analytics-stat-label">Study Workload Index</span>
+        <div class="analytics-stat-value" style="color:var(--primary);">${pending > 6 ? 'High' : (pending > 3 ? 'Moderate' : 'Light')}</div>
+        <div style="font-size:0.75rem; color:var(--text-secondary);">Based on pending due dates</div>
+      </div>
+    `;
+  }
+
+  // Course Workload Distribution
+  if (subjectChart) {
+    let subHtml = '';
+    const maxCourseCount = Math.max(...state.courses.map(c => state.events.filter(e => e.courseId === c.id).length), 1);
+
+    state.courses.forEach(c => {
+      const count = state.events.filter(e => e.courseId === c.id).length;
+      const pct = Math.round((count / maxCourseCount) * 100);
+      subHtml += `
+        <div class="bar-chart-row">
+          <span class="bar-label" style="color:${c.color};">${c.code}</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${pct}%; background:${c.color};"></div>
+          </div>
+          <span class="bar-count">${count} items</span>
+        </div>
+      `;
+    });
+    subjectChart.innerHTML = subHtml;
+  }
+
+  // Activity Breakdown
+  if (activityChart) {
+    let actHtml = '';
+    ACTIVITY_TYPES.forEach(act => {
+      const count = state.events.filter(e => e.activityType === act.id).length;
+      const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+      actHtml += `
+        <div class="bar-chart-row">
+          <span class="bar-label" style="font-size:0.74rem;">${act.name}</span>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${pct}%; background:var(--secondary);"></div>
+          </div>
+          <span class="bar-count">${count}</span>
+        </div>
+      `;
+    });
+    activityChart.innerHTML = actHtml;
+  }
+
+  // Priority Breakdown
+  if (priorityChart) {
+    const high = state.events.filter(e => e.priority === 'high').length;
+    const med = state.events.filter(e => e.priority === 'medium').length;
+    const low = state.events.filter(e => e.priority === 'low').length;
+
+    priorityChart.innerHTML = `
+      <div class="bar-chart-row">
+        <span class="bar-label" style="color:var(--danger);">High</span>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${total > 0 ? Math.round((high/total)*100) : 0}%; background:var(--danger);"></div>
+        </div>
+        <span class="bar-count">${high}</span>
+      </div>
+      <div class="bar-chart-row">
+        <span class="bar-label" style="color:var(--warning-text);">Medium</span>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${total > 0 ? Math.round((med/total)*100) : 0}%; background:var(--warning);"></div>
+        </div>
+        <span class="bar-count">${med}</span>
+      </div>
+      <div class="bar-chart-row">
+        <span class="bar-label" style="color:var(--success);">Low</span>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:${total > 0 ? Math.round((low/total)*100) : 0}%; background:var(--success);"></div>
+        </div>
+        <span class="bar-count">${low}</span>
+      </div>
+    `;
+  }
+}
+
+/* ==========================================================================
+   1-Click Print University Schedule (PDF Generation)
+   ========================================================================== */
+function triggerPrintSchedule() {
+  const dateEl = document.getElementById('printGeneratedDate');
+  const tableBody = document.getElementById('printTableBody');
+  const printContainer = document.getElementById('printScheduleView');
+
+  if (dateEl) {
+    dateEl.innerText = new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  }
+
+  if (tableBody) {
+    const sorted = [...state.events].sort((a, b) => new Date(`${a.dueDate}T${a.dueTime || '23:59'}`) - new Date(`${b.dueDate}T${b.dueTime || '23:59'}`));
+    let rowsHtml = '';
+    sorted.forEach((ev, idx) => {
+      rowsHtml += `
+        <tr>
+          <td style="padding:5px 8px; border:1px solid #cbd5e1; text-align:center;">${idx + 1}</td>
+          <td style="padding:5px 8px; border:1px solid #cbd5e1; font-weight:bold;">${ev.courseId}</td>
+          <td style="padding:5px 8px; border:1px solid #cbd5e1;">${ev.title}</td>
+          <td style="padding:5px 8px; border:1px solid #cbd5e1; text-transform:capitalize;">${ev.activityType}</td>
+          <td style="padding:5px 8px; border:1px solid #cbd5e1;">${ev.dueDate} at ${ev.dueTime || '23:59'}</td>
+          <td style="padding:5px 8px; border:1px solid #cbd5e1; text-transform:uppercase; font-size:10px;">${ev.priority}</td>
+          <td style="padding:5px 8px; border:1px solid #cbd5e1;">${ev.completed ? 'COMPLETED' : 'PENDING'}</td>
+        </tr>
+      `;
+    });
+    tableBody.innerHTML = rowsHtml;
+  }
+
+  if (printContainer) {
+    printContainer.style.display = 'block';
+  }
+
+  window.print();
+
+  setTimeout(() => {
+    if (printContainer) printContainer.style.display = 'none';
+  }, 1000);
+}
+
+/* ==========================================================================
+   Reset to Fresh Demo Data (For Viva Evaluations)
+   ========================================================================== */
+function resetToDemoData() {
+  if (confirm('Reset calendar and student records to default university demo data?')) {
+    localStorage.removeItem(STORAGE_KEYS.EVENTS);
+    localStorage.removeItem(STORAGE_KEYS.COURSES);
+    localStorage.removeItem(STORAGE_KEYS.REMINDERS);
+    state.courses = DEFAULT_COURSES;
+    state.events = generateInitialEvents();
+    state.facultyReminders = [];
+    saveData();
+    closeModal('analyticsModal');
+    renderApp();
+    showToast('Calendar restored to fresh demo data! 🔄', 'success');
+  }
+}
+
 function updateThemeIcon(t) {
   const icon = document.getElementById('themeIcon');
   if (icon) {

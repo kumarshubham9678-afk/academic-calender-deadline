@@ -61,5 +61,26 @@ To prevent unauthorized students from switching to Faculty mode and publishing f
 
 ---
 
+## 🚀 Advanced Productivity & Analytics Features
+
+1. **📊 Academic Analytics & Workload Dashboard**:
+   - 1-Click modal showing real-time statistical breakdowns.
+   - Proportional bar charts for course workload (`CSE326`, `MATHS`, etc.).
+   - Deliverable category breakdown (Assignments, Exams, Labs, Quizzes, Projects).
+   - Urgency & priority load index.
+
+2. **🖨️ 1-Click Printable University Schedule (PDF)**:
+   - Formats a print-ready document formatted with the official **Lovely Professional University (LPU)** header.
+   - Includes candidate roll numbers (**7, 27, 29**), course timetable, and formal signature blocks for candidates and faculty examiners.
+
+3. **⏱️ Integrated Pomodoro Focus Study Timer**:
+   - Built-in 25-minute focus session and 5-minute break timer in the sidebar.
+   - Designed to keep students concentrated on approaching deliverables.
+
+4. **🔄 Reset Demo Data**:
+   - 1-Click reset action in the Analytics modal to easily restore clean sample records anytime during project evaluation.
+
+---
+
 ## 🚀 How to Run
 Simply open [`index.html`](./index.html) in any browser (Chrome, Edge, Firefox).

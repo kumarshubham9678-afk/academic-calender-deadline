@@ -116,6 +116,18 @@
         <span>CSV</span>
       </button>
 
+      <!-- Analytics Dashboard Button -->
+      <button class="btn btn-secondary btn-sm" onclick="openAnalyticsModal()" title="View Academic Workload & Charts">
+        <i data-lucide="bar-chart-2" style="width: 15px; height: 15px;"></i>
+        <span>Analytics</span>
+      </button>
+
+      <!-- 1-Click Print University Schedule Button -->
+      <button class="btn btn-secondary btn-sm" onclick="triggerPrintSchedule()" title="Print Official Timetable (PDF)">
+        <i data-lucide="printer" style="width: 15px; height: 15px;"></i>
+        <span>Print</span>
+      </button>
+
       <!-- Theme Switcher -->
       <button class="btn btn-ghost btn-sm" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
         <i id="themeIcon" data-lucide="moon" style="width: 17px; height: 17px;"></i>
@@ -164,6 +176,32 @@
       <!-- Dynamic Next Deadline Hero Card -->
       <div class="next-deadline-hero" id="nextDeadlineHero">
         <!-- Rendered by app.js -->
+      </div>
+
+      <!-- Pomodoro Study Focus Timer -->
+      <div class="pomodoro-card">
+        <div class="pomodoro-header">
+          <span class="pomodoro-title">
+            <i data-lucide="timer" style="width: 14px; height: 14px; color: #a5b4fc;"></i>
+            <span>Study Focus Timer</span>
+          </span>
+          <span id="pomodoroModeLabel" style="font-size: 0.68rem; background: rgba(255,255,255,0.18); padding: 2px 7px; border-radius: 4px; font-weight: 700;">25m Pomodoro</span>
+        </div>
+        <div class="pomodoro-timer-display" id="pomodoroDisplay">25:00</div>
+        <div class="pomodoro-controls">
+          <button class="pomodoro-btn" id="pomodoroStartBtn" onclick="togglePomodoro()">
+            <i data-lucide="play" style="width: 12px; height: 12px;"></i>
+            <span id="pomodoroStartText">Start</span>
+          </button>
+          <button class="pomodoro-btn" onclick="resetPomodoro()">
+            <i data-lucide="rotate-ccw" style="width: 12px; height: 12px;"></i>
+            <span>Reset</span>
+          </button>
+          <button class="pomodoro-btn" onclick="switchPomodoroMode()">
+            <i data-lucide="coffee" style="width: 12px; height: 12px;"></i>
+            <span>Break</span>
+          </button>
+        </div>
       </div>
 
       <!-- Mini Calendar Navigation Card -->
@@ -616,6 +654,127 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal: Academic Analytics & Workload Charts -->
+  <div class="modal-backdrop" id="analyticsModal">
+    <div class="modal-card" style="max-width: 780px;">
+      <div class="modal-header">
+        <div style="display: flex; align-items: center; gap: 0.6rem;">
+          <div style="width: 34px; height: 34px; border-radius: var(--radius-sm); background: var(--primary-gradient); color: white; display: flex; align-items: center; justify-content: center;">
+            <i data-lucide="bar-chart-3" style="width: 18px; height: 18px;"></i>
+          </div>
+          <div>
+            <h3 style="font-size: 1.15rem; font-weight: 800;">Academic Analytics & Workload Insights</h3>
+            <div style="font-size: 0.74rem; color: var(--text-secondary);">Semester deliverable load, submission rates, and subject distribution</div>
+          </div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('analyticsModal')">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+
+      <div class="modal-body" style="gap: 1.25rem;">
+        <!-- Top Stats KPIs -->
+        <div class="analytics-grid-2" id="analyticsKpiGrid">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Subject Workload Distribution Bar Chart -->
+        <div class="analytics-chart-box">
+          <div class="chart-title">
+            <i data-lucide="book-open" style="width: 16px; height: 16px; color: var(--primary);"></i>
+            <span>Course Workload Distribution (Active Deliverables)</span>
+          </div>
+          <div id="analyticsSubjectChart" style="display: flex; flex-direction: column; gap: 0.6rem;">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Two Column Charts: Activity Types & Priority Breakdown -->
+        <div class="analytics-grid-2">
+          <div class="analytics-chart-box">
+            <div class="chart-title">
+              <i data-lucide="layers" style="width: 16px; height: 16px; color: var(--secondary);"></i>
+              <span>Deliverable Categories</span>
+            </div>
+            <div id="analyticsActivityChart" style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <div class="analytics-chart-box">
+            <div class="chart-title">
+              <i data-lucide="flame" style="width: 16px; height: 16px; color: var(--accent);"></i>
+              <span>Urgency / Priority Load</span>
+            </div>
+            <div id="analyticsPriorityChart" style="display: flex; flex-direction: column; gap: 0.5rem;">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer" style="justify-content: space-between;">
+        <button class="btn btn-secondary btn-sm" onclick="resetToDemoData()" style="color: var(--danger);" title="Reset to fresh sample schedule">
+          <i data-lucide="rotate-ccw" style="width: 13px; height: 13px;"></i>
+          <span>Reset Demo Data</span>
+        </button>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('analyticsModal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dedicated Printable University Schedule (Triggered by 1-Click Print) -->
+  <div id="printScheduleView" style="display: none;">
+    <div style="border-bottom: 2px solid #000; padding-bottom: 12px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: flex-end;">
+      <div>
+        <h1 style="font-size: 20px; font-weight: 800; margin: 0; text-transform: uppercase;">Lovely Professional University (LPU)</h1>
+        <h2 style="font-size: 14px; font-weight: 700; color: #444; margin: 3px 0;">Official Academic Deadline & Examination Timetable</h2>
+        <div style="font-size: 11px; color: #666;">Department of Computer Science & Engineering (School of Computer Science)</div>
+      </div>
+      <div style="text-align: right; font-size: 11px;">
+        <div><strong>Academic Term:</strong> Fall / Spring Semester 2026</div>
+        <div><strong>Generated On:</strong> <span id="printGeneratedDate"></span></div>
+      </div>
+    </div>
+
+    <!-- Student Project Information -->
+    <div style="background: #f1f5f9; border: 1px solid #cbd5e1; padding: 8px 12px; border-radius: 4px; margin-bottom: 15px; font-size: 11px; display: flex; justify-content: space-between;">
+      <div><strong>Project Title:</strong> Academic Deadline Calendar</div>
+      <div><strong>Authors:</strong> Aditya Kumar (Roll 7) • Ronak Saini (Roll 27) • Shubham Kumar (Roll 29)</div>
+    </div>
+
+    <!-- Timetable Content Table -->
+    <table style="width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 25px;">
+      <thead>
+        <tr style="background: #e2e8f0; border-bottom: 2px solid #94a3b8; text-align: left;">
+          <th style="padding: 6px 8px; border: 1px solid #cbd5e1;">Sr.</th>
+          <th style="padding: 6px 8px; border: 1px solid #cbd5e1;">Subject Code</th>
+          <th style="padding: 6px 8px; border: 1px solid #cbd5e1;">Deliverable Title</th>
+          <th style="padding: 6px 8px; border: 1px solid #cbd5e1;">Type</th>
+          <th style="padding: 6px 8px; border: 1px solid #cbd5e1;">Due Date & Time</th>
+          <th style="padding: 6px 8px; border: 1px solid #cbd5e1;">Priority</th>
+          <th style="padding: 6px 8px; border: 1px solid #cbd5e1;">Status</th>
+        </tr>
+      </thead>
+      <tbody id="printTableBody">
+        <!-- Populated via JS -->
+      </tbody>
+    </table>
+
+    <!-- University Signatures Block -->
+    <div style="display: flex; justify-content: space-between; margin-top: 50px; font-size: 11px;">
+      <div style="border-top: 1px solid #000; width: 180px; text-align: center; padding-top: 4px;">
+        <strong>Student Candidate Signature</strong>
+      </div>
+      <div style="border-top: 1px solid #000; width: 180px; text-align: center; padding-top: 4px;">
+        <strong>Course Faculty Signature</strong>
+      </div>
+      <div style="border-top: 1px solid #000; width: 180px; text-align: center; padding-top: 4px;">
+        <strong>HOD / Dean Official Seal</strong>
+      </div>
     </div>
   </div>
 
