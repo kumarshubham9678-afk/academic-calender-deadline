@@ -1,17 +1,17 @@
-# AcademiSync - Academic Deadline Calendar
+# LPU Academic Deadline Calendar
 
 ### 🌟 Project Created By:
 - **Roll No. 7**: **Aditya Kumar**
 - **Roll No. 27**: **Ronak Saini**
 - **Roll No. 29**: **Shubham Kumar**
 
-> **Course Specific Deliverable:** Web Development (HTML5, Modern CSS3, Vanilla JavaScript)
+> **Course Specific Deliverable:** Web Development (HTML5, Modern CSS3, Vanilla JavaScript)  
 > **Institution:** Lovely Professional University (LPU)
 
 ---
 
 ## 🎯 Project Overview
-**AcademiSync** is an academic deadline management system built specifically for engineering and college students. It provides a single calendar view where students track their course deadlines and instructors publish official exam/project syllabus notices.
+**LPU Academic Deadline Calendar** is an academic deadline management system built specifically for Lovely Professional University (LPU) students. It provides a single calendar view where students track their course deadlines and instructors publish official exam/project syllabus notices.
 
 ---
 

@@ -1,7 +1,8 @@
 /**
- * AcademiSync - Academic Deadline Calendar
+ * LPU Academic Deadline Calendar
  * Core Engine & Interactive State Management
- * Group Project: Roll No. 7, 27, 29
+ * Lovely Professional University (LPU)
+ * Project Creators: Aditya Kumar (7), Ronak Saini (27), Shubham Kumar (29)
  */
 
 // Course Database with requested college subjects
@@ -1052,7 +1053,7 @@ function exportToICS() {
   let lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//AcademiSync//Academic Calendar Team 7,27,29//EN',
+    'PRODID:-//LPU//Academic Deadline Calendar Team 7,27,29//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH'
   ];
@@ -1063,7 +1064,7 @@ function exportToICS() {
     const dt = `${y}${m}${d}T${hh}${mm}00`;
 
     lines.push('BEGIN:VEVENT');
-    lines.push(`UID:${ev.id}@academisync.edu`);
+    lines.push(`UID:${ev.id}@lpu.in`);
     lines.push(`DTSTAMP:${dt}Z`);
     lines.push(`DTSTART:${dt}`);
     lines.push(`DTEND:${dt}`);
@@ -1089,9 +1090,9 @@ function exportSingleEventICS(id) {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//AcademiSync//Single Event//EN',
+    'PRODID:-//LPU//Single Event//EN',
     'BEGIN:VEVENT',
-    `UID:${ev.id}@academisync.edu`,
+    `UID:${ev.id}@lpu.in`,
     `DTSTAMP:${dt}Z`,
     `DTSTART:${dt}`,
     `DTEND:${dt}`,
