@@ -1,124 +1,113 @@
-# 🎬 Video Presentation Script: LPU Academic Deadline Calendar
+# 🎬 2-to-3 Minute Video Presentation Script
 
 > **Project Title:** LPU Academic Deadline Calendar  
 > **Team Members:**  
-> - 👤 **Speaker 1:** Aditya Kumar (Roll No. 7)  
-> - 👤 **Speaker 2:** Ronak Saini (Roll No. 27)  
-> - 👤 **Speaker 3:** Shubham Kumar (Roll No. 29)  
-> **Target Video Duration:** 5 to 7 Minutes  
-> **Tech Stack:** HTML5, Modern CSS3 (Glassmorphism + Dark/Light Theme), Vanilla JavaScript (ES6+), LocalStorage
+> - 👤 **Speaker 1 (Introduction & Overview):** Shubham Kumar (Roll No. 29)  
+> - 👤 **Speaker 2 (Student Interface & Views):** Aditya Kumar (Roll No. 7)  
+> - 👤 **Speaker 3 (Faculty Security, Reminders & Analytics):** Ronak Saini (Roll No. 27)  
+> **Total Video Duration:** 2.5 to 3 Minutes (Crisp, Fast-Paced & Professional)
 
 ---
 
-## ⏱️ Video Structure Breakdown
+## ⏱️ Quick Time Breakdown
 
-| Segment | Speaker | Topic / Demo Actions | Duration |
+| Segment | Speaker | What to Show on Screen | Time |
 | :--- | :--- | :--- | :--- |
-| **0:00 - 1:30** | **Aditya Kumar (Roll 7)** | Introduction, Problem Statement, LPU Branding & Month Grid | ~1.5 min |
-| **1:30 - 3:15** | **Ronak Saini (Roll 27)** | Views, Student Completion, Pomodoro Timer & Calendar Sync | ~1.5 min |
-| **3:15 - 5:15** | **Shubham Kumar (Roll 29)** | Faculty Security, Student Progress, Manual Reminders & Analytics | ~2.0 min |
-| **5:15 - 5:45** | **All 3 Together** | 1-Click Printable Schedule, Tech Stack & Conclusion | ~45 sec |
+| **0:00 - 0:50** | **Shubham Kumar (Roll 29)** | LPU Header, Project Creators Banner, Problem Statement | 50 sec |
+| **0:50 - 1:45** | **Aditya Kumar (Roll 7)** | Enrolled Subjects, Month Grid (Small Words), Task Completion, Pomodoro | 55 sec |
+| **1:45 - 2:45** | **Ronak Saini (Roll 27)** | Faculty Login (`lpu@faculty1`), Student Progress, Manual Reminder, Analytics | 60 sec |
+| **2:45 - 3:00** | **Shubham Kumar (Roll 29)** | 1-Click Print Timetable, Tech Stack & Conclusion | 15 sec |
 
 ---
 
-## 📜 Full Step-by-Step Script
+## 📜 Complete Video Script
 
 ---
 
-### 🎙️ Part 1: Introduction & Student Calendar Overview
-**👤 Speaker: Aditya Kumar (Roll No. 7)**  
-*🖥️ On-Screen: Main Dashboard (Month View)*
-
-#### 🗣️ Speech:
-> "Hello respected faculty members and everyone watching.  
-> My name is **Aditya Kumar, Roll Number 7**, and along with my team partners **Ronak Saini (Roll 27)** and **Shubham Kumar (Roll 29)**, we are proud to present our web development group project: the **LPU Academic Deadline Calendar**.
->
-> ### ❓ Why We Built This Project (Problem Statement):
-> In universities like LPU, engineering students take 6 to 7 subjects per semester. Often, assignment deadlines, lab file submissions, project vivas, and exam dates are scattered across LMS, syllabus documents, and WhatsApp class groups. Because there is no single unified calendar, students frequently miss important deadlines or face extreme last-minute stress.
->
-> ### 💡 Our Solution:
-> We developed this responsive, unified academic web portal. As you can see at the top:
-> - `[Action: Point cursor at header]` We have the **LPU Academic Calendar** header and our dedicated **Project Creators Ribbon** showing our roll numbers: 7, 27, and 29.
-> - `[Action: Click on CSE326, MATHS, PHYSICS filters in the sidebar]` In the sidebar, all our exact subjects are pre-configured with distinct colors: **CSE326, MATHS, PHYSICS, CSE111, INT108, CHE110, and ECE120**.
-> - `[Action: Hover over calendar cells]` Unlike standard calendars that only show dots, our calendar displays **readable micro-cards right on each day cell**—showing the subject code, exact deadline title, and due time!
-> - `[Action: Click '+ New Deadline', fill a test task, and click Save]` Adding a new deadline is effortless: students can enter the title, choose the course, set the date and time, and it immediately renders onto the calendar with automatic LocalStorage persistence."
->
-> "Now, I hand over to **Ronak Saini** to demonstrate the calendar views, student task completion, and productivity tools."
-
----
-
-### 🎙️ Part 2: Dynamic Views, Task Completion & Study Focus
-**👤 Speaker: Ronak Saini (Roll No. 27)**  
-*🖥️ On-Screen: Switching between Views & Interacting with Sidebar*
-
-#### 🗣️ Speech:
-> "Thank you, Aditya. Hello everyone, my name is **Ronak Saini, Roll Number 27**.
->
-> I will walk you through the dynamic view modes and student productivity features:
->
-> ### 📅 1. Multiple Calendar Perspectives:
-> - `[Action: Click 'Week View' tab]` On the top control bar, we have **Week View**, which gives students a focused 7-day column schedule to plan their upcoming week with direct quick-add buttons.
-> - `[Action: Click 'Agenda & Countdowns' tab]` Next is our **Agenda View**. Here, all upcoming deadlines are chronologically grouped by date with clear badges for **TODAY, TOMORROW, and OVERDUE**. Every item displays a **live countdown timer**—for example, *'12h left'* or *'2d 4h left'*.
->
-> ### ✅ 2. Interactive Task Completion Tracking:
-> - `[Action: Click the round checkmark [✓] on an Agenda card]` As a student, once you submit your work, you simply click the checkmark button. Notice how it strikes through the title, updates to *'Completed'*, and instantly increases the **Done counter** in the top header.
->
-> ### ⏱️ 3. Integrated Pomodoro Focus Study Timer:
-> - `[Action: Scroll sidebar to Pomodoro Study Focus Timer]` When studying for a tough deadline like Discrete Math or Web Tech, students can use our built-in **Pomodoro Focus Timer**. With 1 click on **'Start'**, it begins a 25-minute focus session, and offers a **'Break'** button for a 5-minute breather.
->
-> ### 📲 4. External Sync & Export:
-> - `[Action: Click 'Sync .iCal' and 'CSV']` Students can click **'Sync .iCal'** to download a standard `.ics` file that directly imports into Google Calendar or Apple Calendar, or export a `.csv` spreadsheet for record-keeping."
->
-> "Now, I will pass the screen to **Shubham Kumar**, who will demonstrate our Faculty Security System, Student Progress Monitor, and Academic Analytics."
-
----
-
-### 🎙️ Part 3: Faculty Security, Student Monitor, Reminders & Analytics
+### 🎙️ Segment 1: Introduction & Problem Statement
 **👤 Speaker: Shubham Kumar (Roll No. 29)**  
-*🖥️ On-Screen: Role Switcher & Faculty Portal*
+*🖥️ On-Screen: Main Dashboard on Browser*
 
 #### 🗣️ Speech:
-> "Thank you, Ronak. Respected faculty, my name is **Shubham Kumar, Roll Number 29**.
+> *"Hello respected evaluators and teachers.  
+> My name is **Shubham Kumar, Roll Number 29**, and along with my team members **Aditya Kumar (Roll 7)** and **Ronak Saini (Roll 27)**, we have developed the **LPU Academic Deadline Calendar**.*
 >
-> A major highlight of our project is the **Role-Based Access Control and Faculty Administrative Engine**:
+> *`[Action: Point cursor at header & ribbon]`  
+> As you can see, our portal features official Lovely Professional University branding and a dedicated ribbon highlighting our team: Roll No. 7, 27, and 29.*
 >
-> ### 🔒 1. Faculty Authentication & Security Shield:
-> - `[Action: Click 'Faculty' button on the top right role switcher]` To prevent students from falsely switching to Faculty mode and broadcasting fake announcements, our system blocks unauthorized access and opens the **Faculty Verification Portal**.
-> - `[Action: Type wrong password '123' and click Authenticate]` Notice the **card shake security animation** and the access-denied error warning!
-> - `[Action: Click 'Auto-Fill' to populate lpu@faculty1 / faculty@123, click Authenticate]` When verified credentials are provided, access is granted. The purple **Faculty Admin Banner** activates, and the button changes to **'+ Publish Deadline'** with the ability to mark official syllabus notices.
+> *### ❓ Why We Built This:  
+> As engineering students, we study 6 to 7 subjects each semester. Important deadlines for assignments, lab reports, and midterm vivas are often scattered across LMS, syllabus PDFs, and WhatsApp groups. Without one centralized calendar, students miss critical submissions.*
 >
-> ### 👥 2. Subject-Wise Student Progress Monitor:
-> - `[Action: Click 'Student Progress & Reminders' in the banner]` As faculty of CSE326 or Engineering Mathematics, teachers can open the **Class Progress Monitor**:
->   - We can switch between subjects using the tabs.
->   - In the roster, we can see enrolled students—including our own team members: **Roll 7 Aditya Kumar, Roll 27 Ronak Saini, and Roll 29 Shubham Kumar**.
->   - Faculty can review each student's submission status: *'Submitted'*, *'In Progress'*, or *'Pending / At Risk'*.
+> *Our project solves this by bringing every course deliverable, countdown, and syllabus announcement into one unified web calendar.*
 >
-> ### 📢 3. Dispatching Manual Faculty Reminders:
-> - `[Action: Click 'Send Reminder' on Roll No. 7 for CSE326]` If a deadline is less than 24 hours away, the button highlights with a warning icon.
-> - Faculty can click **'Send Reminder'**, choose an official quick template (such as *Urgent Deadline Notice* or *Submission Reminder*), customize the message, and click **'Send Reminder'**.
-> - `[Action: Close modal, switch to Student mode, click Notification Bell [🔔]]` When the student opens their notification bell, the faculty reminder appears right at the top with a **`[📢 Faculty Notice]`** badge!
->
-> ### 📊 4. Academic Analytics & Printable Schedule:
-> - `[Action: Click 'Analytics' in top bar]` The **Analytics Dashboard** provides visual workload distribution bar charts per course and submission efficiency metrics.
-> - `[Action: Click 'Print' in top bar]` Finally, the **Print** button generates a formatted university examination timetable with the official LPU header and examiner signature lines, ready to save as PDF."
+> *Now, **Aditya Kumar** will demonstrate the student interface and calendar views."*
 
 ---
 
-### 🎙️ Conclusion
-**👤 All 3 Speakers Together / Shubham Kumar concludes:**
+### 🎙️ Segment 2: Student Dashboard, Views & Task Tracking
+**👤 Speaker: Aditya Kumar (Roll No. 7)**  
+*🖥️ On-Screen: Interacting with Calendar & Views*
 
 #### 🗣️ Speech:
-> "To conclude, **LPU Academic Calendar** is built using pure **HTML5, modern responsive CSS3, and vanilla JavaScript**, requiring zero external backend installations and running completely offline through browser LocalStorage.  
+> *"Thank you, Shubham. Hello everyone, I am **Aditya Kumar, Roll Number 7**.*
 >
-> The entire code is hosted live on GitHub and accessible via GitHub Pages / Vercel.  
+> *`[Action: Click on CSE326, MATHS, PHYSICS in sidebar]`  
+> In the sidebar, all our enrolled courses are pre-loaded with distinct color coding: **CSE326, MATHS, PHYSICS, CSE111, INT108, CHE110, and ECE120**.*
 >
-> On behalf of **Aditya Kumar (Roll 7)**, **Ronak Saini (Roll 27)**, and myself **Shubham Kumar (Roll 29)**, thank you very much for your time and guidance!"
+> *`[Action: Point at calendar day cells]`  
+> On our Month View, each day cell directly displays **readable deadline micro-cards** showing the subject code, exact deliverable title, and due time—so students instantly know what is due on which day.*
+>
+> *`[Action: Click 'Agenda & Countdowns' tab]`  
+> In the **Agenda View**, deadlines are chronologically ordered with **live countdown timers** (like '12h left' or 'Overdue').*
+>
+> *`[Action: Click checkmark [✓] on an Agenda task]`  
+> When a student submits work, clicking the checkmark strikes through the title and updates the completion stats.*
+>
+> *`[Action: Point to Pomodoro timer in sidebar]`  
+> We even integrated a **Pomodoro Focus Timer** in the sidebar to help students study for approaching deadlines.*
+>
+> *Now, **Ronak Saini** will showcase the Faculty Portal, Student Progress Monitor, and Analytics."*
 
 ---
 
-## 💡 Quick Tips for Recording Your Video
+### 🎙️ Segment 3: Faculty Security, Student Monitor & Reminders
+**👤 Speaker: Ronak Saini (Roll No. 27)**  
+*🖥️ On-Screen: Role Switcher & Faculty Actions*
 
-1. **Screen Resolution:** Set your browser to full-screen (`F11`) with 100% zoom.
-2. **Audio:** Speak clearly, keeping the microphone slightly away from your breath.
-3. **Pacing:** Let each action on screen breathe for 1–2 seconds so the examiner can see the animations, badges, and modals.
-4. **Testing Before Recording:** Run through the sequence once so everyone knows when their turn arrives.
+#### 🗣️ Speech:
+> *"Thank you, Aditya. Hello everyone, I am **Ronak Saini, Roll Number 27**.*
+>
+> *A major feature of our website is the **Role-Based Security and Instructor Portal**:*
+>
+> *`[Action: Click 'Faculty' button, click 'Auto-Fill', click Authenticate]`  
+> To protect against unauthorized announcements, switching to Faculty requires credentials: **`lpu@faculty1`** and **`faculty@123`**. Once verified, the purple Faculty Admin banner appears.*
+>
+> *`[Action: Click 'Student Progress & Reminders' in the banner]`  
+> Here, teachers can monitor student progress across all subjects. In the roster table, we can see enrolled students, including our team members: **Roll 7 Aditya, Roll 27 Ronak, and Roll 29 Shubham**.*
+>
+> *`[Action: Click 'Send Reminder' on Roll No. 7, click 'Urgent Notice', click Send]`  
+> When a deadline is critical (< 24h), faculty can click **'Send Reminder'**, pick an official quick template, customize it, and dispatch it directly into the student's notification bell!*
+>
+> *`[Action: Click 'Analytics' in top bar]`  
+> Faculty and students can also view our **Academic Analytics Dashboard**, showing real-time workload bar charts across all 7 subjects."*
+
+---
+
+### 🎙️ Segment 4: 1-Click Print & Conclusion
+**👤 Speaker: Shubham Kumar (Roll No. 29)**  
+*🖥️ On-Screen: Top bar Print button & Full View*
+
+#### 🗣️ Speech:
+> *`[Action: Click 'Print' in the top bar to show print preview, then cancel/close]`  
+> *"Finally, our 1-click **Print** feature formats an official LPU timetable with university letterhead, our roll numbers, and examiner signature lines ready to save as PDF.*
+>
+> *Our website is built purely using **HTML5, modern responsive CSS3, and vanilla JavaScript**, stored locally via LocalStorage and hosted live on GitHub.*
+>
+> *On behalf of **Aditya Kumar (7)**, **Ronak Saini (27)**, and myself **Shubham Kumar (29)**, thank you very much!"*
+
+---
+
+## 🎯 Rehearsal Tips for a Clean 2.5–3 Min Video:
+1. **Keep Browser Full Screen (`F11`)**: Keeps the screen clean without browser bookmark clutter.
+2. **Smooth Clicks**: Pause 1 second after each click so viewers can clearly see the modal and banner pop up.
+3. **Pacing**: Don't rush; speaking at a steady, confident pace will land you right around the 2:45 mark!
