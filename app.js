@@ -265,8 +265,7 @@ function loadData() {
       studentName: 'Aditya Kumar',
       courseId: 'CSE326',
       title: 'HTML & CSS Web Project Submission & Viva',
-      message: '🤖 AI Generated Nudge: Aditya Kumar, your CSE326 project viva is in 12 hours. Ensure your GitHub repo and responsive CSS layout are verified before submission.',
-      isAi: true,
+      message: '📢 Faculty Notice: Aditya Kumar, your CSE326 project viva is scheduled today. Please ensure your project repository and viva report are submitted on the portal on time.',
       timestamp: new Date(Date.now() - 3600000).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     }
   ];
@@ -1524,40 +1523,39 @@ function openSendReminderModal(roll, courseId, deliverableTitle, hoursLeft) {
   document.getElementById('reminderCourseSubject').innerText = `[${courseId}] ${deliverableTitle}`;
   document.getElementById('reminderUrgencyBadge').innerText = hoursLeft < 24 ? `⚠️ Urgent: ${Math.round(hoursLeft)}h left` : `Due in ${Math.round(hoursLeft)}h`;
 
-  // Auto-generate AI default text
-  generateAIReminder('urgent');
+  // Apply default manual reminder template
+  applyReminderTemplate('urgent');
   showModal('sendReminderModal');
   if (window.lucide) window.lucide.createIcons();
 }
 
-function generateAIReminder(presetTone = null) {
+function applyReminderTemplate(type = 'urgent') {
   if (!state.activeReminderTarget) return;
 
   const { student, courseId, deliverableTitle, hoursLeft } = state.activeReminderTarget;
-  const tone = presetTone || document.getElementById('aiToneSelect')?.value || 'urgent';
   const textarea = document.getElementById('reminderCustomMessage');
 
   let text = '';
-  if (tone === 'urgent') {
-    text = `🚨 [URGENT ACADEMIC NOTICE: ${courseId}] Dear ${student.name} (Roll No. ${student.roll}),\n` +
-           `Our records show that your deliverable "${deliverableTitle}" is due in approximately ${Math.max(1, Math.round(hoursLeft))} hours. ` +
-           `Please ensure your project repository and viva submission file are uploaded on the college LMS immediately to avoid late marks deduction.\n\n` +
-           `- Course Instructor, ${courseId} Department`;
-  } else if (tone === 'supportive') {
-    text = `✨ [REMINDER: ${courseId}] Hello ${student.name},\n` +
-           `Friendly reminder from your ${courseId} faculty regarding "${deliverableTitle}" due soon (${Math.round(hoursLeft)} hours left). ` +
-           `If you have encountered any technical doubts or rubric questions, please reach out during office hours. Best of luck with your final submission!\n\n` +
+  if (type === 'urgent') {
+    text = `🚨 [URGENT ACADEMIC NOTICE: ${courseId}]\n` +
+           `Dear ${student.name} (Roll No. ${student.roll}),\n` +
+           `This is an official faculty reminder that your deliverable "${deliverableTitle}" is due in approximately ${Math.max(1, Math.round(hoursLeft))} hours. ` +
+           `Please ensure your project files and submission are uploaded on the student portal before the deadline to avoid late evaluation penalty.\n\n` +
+           `- Course Instructor, ${courseId}`;
+  } else if (type === 'submission') {
+    text = `📌 [SUBMISSION REMINDER: ${courseId}]\n` +
+           `Hello ${student.name},\n` +
+           `Friendly reminder from your ${courseId} faculty regarding "${deliverableTitle}". ` +
+           `Please review your submission files and submit them on the portal ahead of time.\n\n` +
            `- Department Faculty, ${courseId}`;
   } else {
-    text = `📌 [SUBMISSION CHECKLIST: ${courseId}]\n` +
-           `Student: ${student.name} (Roll ${student.roll})\n` +
-           `Deliverable: ${deliverableTitle}\n` +
-           `Status: Incomplete / Due in ${Math.round(hoursLeft)}h\n` +
-           `Checklist: 1. Code clean & tested  2. Report PDF format  3. Verify LMS upload timestamp.`;
+    text = `💬 [OFFICE HOURS & DOUBTS: ${courseId}]\n` +
+           `Hello ${student.name},\n` +
+           `If you have encountered any questions or doubts regarding "${deliverableTitle}", please feel free to reach out during faculty office hours.\n\n` +
+           `- ${courseId} Faculty`;
   }
 
   if (textarea) textarea.value = text;
-  showToast('AI reminder generated!', 'info');
 }
 
 function dispatchReminder(e) {
@@ -1566,14 +1564,11 @@ function dispatchReminder(e) {
 
   const { student, courseId, deliverableTitle } = state.activeReminderTarget;
   const message = document.getElementById('reminderCustomMessage').value.trim();
-  const sendEmailCopy = document.getElementById('reminderEmailCopyCheck')?.checked;
 
   if (!message) {
-    showToast('Please enter or generate a reminder message', 'warning');
+    showToast('Please enter a reminder message', 'warning');
     return;
   }
-
-  const isAi = message.includes('AI') || message.includes('URGENT') || message.includes('CHECKLIST');
 
   const newReminder = {
     id: 'rem_' + Date.now(),
@@ -1582,7 +1577,6 @@ function dispatchReminder(e) {
     courseId,
     title: deliverableTitle,
     message,
-    isAi,
     timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
   };
 
@@ -1627,7 +1621,7 @@ function renderNotificationsDropdown() {
   if (state.facultyReminders && state.facultyReminders.length > 0) {
     html += `
       <div style="padding: 0.45rem 1rem; background: var(--bg-surface-hover); font-size: 0.72rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; justify-content: space-between;">
-        <span>Faculty & AI Nudges (${state.facultyReminders.length})</span>
+        <span>Faculty Reminders (${state.facultyReminders.length})</span>
         <span style="font-size:0.65rem; color:var(--text-tertiary);">Direct to Student</span>
       </div>
     `;
@@ -1638,12 +1632,12 @@ function renderNotificationsDropdown() {
           <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.2rem;">
             <div style="display: flex; align-items: center; gap: 0.35rem;">
               <span class="micro-course-tag" style="background: var(--primary);">${rem.courseId}</span>
-              ${rem.isAi ? `<span class="ai-badge-chip">🤖 AI Nudge</span>` : `<span class="meta-priority-pill high" style="font-size:0.65rem;">📢 Faculty</span>`}
+              <span class="meta-priority-pill high" style="font-size:0.65rem;">📢 Faculty Notice</span>
             </div>
             <span style="font-size: 0.68rem; color: var(--text-tertiary);">${rem.timestamp}</span>
           </div>
           <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-primary); line-height: 1.35; white-space: pre-line;">
-            ${rem.message.length > 120 ? rem.message.slice(0, 120) + '...' : rem.message}
+            ${rem.message.length > 130 ? rem.message.slice(0, 130) + '...' : rem.message}
           </div>
           <div style="font-size: 0.7rem; color: var(--text-secondary); margin-top: 0.2rem;">Target: Roll No. ${rem.studentRoll} (${rem.studentName})</div>
         </div>

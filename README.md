@@ -34,14 +34,11 @@ To prevent unauthorized students from switching to Faculty mode and publishing f
 * **Student Progress Monitor**:
   * Faculty can view the **Class Deliverable Progress** for their specific subjects (`CSE326`, `MATHS`, `PHYSICS`, `CSE111`, `INT108`, `CHE110`, `ECE120`).
   * Shows each student (Roll No. 7, 27, 29, 14, 38) with real-time submission percentage and status (`Submitted`, `In Progress`, `Pending / At Risk`).
-* **Manual & AI Smart Reminders**:
+* **Manual Faculty Reminders**:
   * If a deadline is near (&lt; 24h) or time is critical, faculty can click **"Send Reminder"**.
-  * **✍️ Manual Mode**: Type custom instructions or warning messages.
-  * **🤖 AI Nudge Mode**: Generates context-aware smart reminders using 3 AI tones:
-    1. *Urgent & Strict* (Deadlines &lt; 24h, late marks warning)
-    2. *Supportive & Encouraging* (Faculty office hours & help)
-    3. *Action Checklist* (Step-by-step deliverable checklist)
-  * **Real-time In-App Delivery**: When dispatched, reminders immediately show up in the student's notification bell menu!
+  * **✍️ Manual Composition**: Faculty can compose a custom instruction or warning message to individual students.
+  * **Quick Templates**: 1-click official templates for Urgent Deadline Notices, Submission Reminders, and Office Hours queries.
+  * **Real-time In-App Delivery**: When dispatched, reminders immediately show up in the student's notification bell menu with an official faculty badge!
 
 #### 🔑 Verified Faculty Credentials:
 | Designation | Faculty ID | Password |
